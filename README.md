@@ -2,42 +2,42 @@
 
 # 💡 AmbienZ
 
-### Real-Time Screen-to-WiZ Ambient Lighting Sync
+### Real-Time Screen & Music Sync for WiZ Smart Bulbs
 
-**A sleek desktop app that captures your screen colors and syncs them live to WiZ smart bulbs over your local network — no cloud, no account, zero latency.**
+**A sleek desktop application that captures your screen colors and system audio in real time and syncs them to WiZ smart bulbs over your local network — no cloud, no account, minimal latency.**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PySide6](https://img.shields.io/badge/GUI-PySide6-41cd52?style=flat-square&logo=qt&logoColor=white)](https://doc.qt.io/qtforpython/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)]()
 
-[Features](#-features) · [Requirements](#-requirements) · [Installation](#-installation) · [Usage](#-usage) · [Configuration](#-configuration) · [Troubleshooting](#-troubleshooting)
+[Features](#-features) · [Demo](#-demo) · [Requirements](#-requirements) · [Installation](#-installation) · [Usage](#-usage) · [Building an EXE](#-building-an-executable) · [Configuration](#-configuration) · [Troubleshooting](#-troubleshooting)
 
-
+</div>
 
 ---
 
-<img src="images/AmbienZ_UI.png" width="600" height="1000" alt="AmbienZ UI">
+## 📸 Demo
 
+<div align="center">
+  <img src="images/AmbienZ_UI.png" width="680" alt="AmbienZ Desktop UI">
 </div>
 
 ---
 
 ## ✨ Features
 
-| Feature                      | Description                                                               |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| 🎨 **3 Color Algorithms**    | Histogram Dominant, Average, and Edge-Weighted color extraction           |
-| 🌊 **Adaptive Smoothing**    | Configurable exponential smoothing to prevent jarring flicker             |
-| 💡 **Multi-Bulb Sync**       | Add multiple WiZ bulb IPs — all receive the same color simultaneously     |
-| 🎮 **Adjustable FPS**        | Slider to control capture rate from 10 to 60 FPS                         |
-| 🎛️ **Gamma Correction**      | Per-session gamma slider (0.8–2.2) for accurate perceptual brightness     |
-| ⚡ **Frame-Skip Optimisation**| Skips UDP sends when color change is below threshold — reduces flicker    |
-| 🖥️ **Dark Modern UI**        | PySide6 GUI with live color preview, status dot, and real-time RGB readout|
-| 🖥️ **Multi-Monitor**         | Select which display to capture from a dropdown                           |
-| 💡 **Brightness Control**    | Adjustable max brightness sent directly to the bulb                       |
-| 🔔 **System Tray**           | Minimize to tray and run silently in the background                       |
-| 💾 **Config Persistence**    | All settings auto-saved/loaded from `ambienz_config.json`                 |
+| Feature | Description |
+| :--- | :--- |
+| 🎨 **4 Screen Extraction Modes** | **Dominant**, **Vibrant**, **Average**, and **Edge Weighted** color extraction |
+| 🎵 **Music & Hybrid Sync** | Real-time **System Audio** (loopback), **Microphone**, and **Hybrid (Screen + Music)** modes with **Spectrum**, **Beat Pulse**, and **Frequency Hue** |
+| 🧩 **Per-Bulb Zones & Scaling** | Assign each bulb a screen zone (`Full`, `Left`, `Right`, `Top`, `Bottom`, `Center`), custom label, and individual brightness scale |
+| 🔍 **Auto-Discovery & Flash** | Scan your local network to discover WiZ bulbs automatically and flash any bulb to identify it |
+| ✂️ **Custom Region Capture** | Capture a full monitor, ignore the taskbar, or drag-select a custom screen region |
+| 🎛️ **Built-in & Custom Presets** | Includes **Movie**, **Gaming**, **Ambient**, **Vivid**, and **Music Party** presets, plus save/delete custom presets |
+| 🌊 **Color Science & Smoothing** | Linear-RGB gamma correction, saturation boost, native white mode for low-saturation scenes, and temporal smoothing |
+| ⚡ **Dynamic Brightness & Blackout** | Automatically scales brightness to scene luminance/audio energy and turns bulbs off during black screens or silence |
+| 🔔 **System Tray & Auto-Start** | Minimize to the system tray, start minimized, and auto-start sync on launch |
+| 💾 **Persistent Config** | Automatically saves and restores all settings via `ambienz_config.json` |
 
 ---
 
@@ -45,7 +45,7 @@
 
 - **Python** 3.10 or higher
 - **WiZ smart bulb(s)** connected to your local Wi-Fi network
-- Windows 10/11 (primary), macOS, or Linux
+- **Windows 10/11** (primary, full system-audio loopback support), macOS, or Linux
 
 ---
 
@@ -61,202 +61,123 @@ cd AmbienZ
 ### 2. Install dependencies
 
 ```bash
-pip install PySide6 mss opencv-python numpy
+pip install PySide6 mss opencv-python numpy soundcard
 ```
+
+> **Note:** `soundcard` enables **Music (System Audio)**, **Music (Microphone)**, and **Hybrid** modes. Screen sync works even if `soundcard` is omitted.
 
 ### 3. Run
 
 ```bash
-python ambienz.py
+python AmbienZ.py
 ```
 
 ---
 
 ## 🖱️ Usage
 
-### First-time setup
+### Quick Start
 
-1. **Add your bulb(s)** — Type the IP address of each WiZ bulb into the **Bulbs** field and click **+ Add** (e.g. `192.168.0.100`). Repeat for every bulb you want to sync.
-2. **Select your monitor** — Pick the display you want to capture from the dropdown.
-3. **Tune your settings** — Adjust FPS, brightness, saturation, gamma, smoothing, and extraction mode.
-4. **Click START SYNC** — All bulbs will immediately begin mirroring your screen.
+1. **Add or Scan for Bulbs** — Click **Scan** to auto-discover WiZ bulbs on your LAN, or enter a bulb IP (e.g. `192.168.0.100`), optional label, zone, and brightness scale, then click **+ Add**. Use **Flash** to verify which physical bulb corresponds to an entry.
+2. **Choose Sync Source** — Select **Screen**, **Music (System Audio)**, **Music (Microphone)**, or **Hybrid (Screen + Music)**.
+3. **Select Monitor / Region or Audio Device** — Pick your display (and optionally drag-select a **Region**) or choose an audio input/loopback device.
+4. **Pick a Preset or Tune Controls** — Start with **Movie**, **Gaming**, **Ambient**, **Vivid**, or **Music Party**, or fine-tune FPS, brightness, saturation, smoothing, gamma, and thresholds.
+5. **Click ▶ START SYNC** — Your bulbs will begin syncing immediately.
 
-### Controls overview
+### Controls Overview
 
-| Control               | What it does                                                                |
-| --------------------- | --------------------------------------------------------------------------- |
-| **Bulbs list**        | Add or remove WiZ bulb IPs. All listed bulbs receive every color update.    |
-| **Select Monitor**    | Choose which display to capture (all connected monitors listed)             |
-| **FPS**               | Sets how many frames per second the sync loop targets (10–60)               |
-| **Max Brightness**    | Sets the `dimming` value sent to the bulb (10–100%)                         |
-| **Saturation Boost**  | Multiplies color saturation for more vivid output (1.0–3.0×)                |
-| **Gamma**             | Gamma correction exponent applied in linear RGB space (0.8–2.2)             |
-| **Smoothing**         | Controls temporal smoothing between frames (0 = instant, 0.99 = very slow)  |
-| **Extraction Mode**   | Algorithm used to pick the screen color                                     |
-| **START / STOP SYNC** | Toggle the live sync loop on or off                                         |
+| Control | Description |
+| :--- | :--- |
+| **Bulbs List** | Manage bulb IPs, optional labels, screen zones (`Full`, `Left`, `Right`, `Top`, `Bottom`, `Center`), and per-bulb brightness scale (`10–100%`) |
+| **Sync Source** | Switch between `Screen`, `Music (System Audio)`, `Music (Microphone)`, and `Hybrid (Screen + Music)` |
+| **Monitor & Region** | Select capture display or click **Region** to drag-select a custom capture area (`×` clears) |
+| **Audio Device** | Select loopback/microphone device for music and hybrid modes |
+| **Preset** | Apply built-in presets or save (`+`) / delete (`−`) your own custom presets |
+| **FPS** | Target update rate (`10–60` FPS) |
+| **Max / Min Brightness** | Clamp bulb dimming range (`10–100%`) |
+| **Saturation** | Color saturation multiplier (`1.0–3.0×`) |
+| **Smoothing** | Temporal smoothing factor (`0.00–0.99`) to reduce flicker |
+| **Gamma** | Perceptual gamma correction exponent (`0.8–2.2`) |
+| **Dark Threshold** | Luminance floor (`0–60`) below which pixels are treated as dark |
+| **Zone Border** | Border width percentage (`15–50%`) used for edge zones (`Left`, `Right`, `Top`, `Bottom`) |
+| **Music Sensitivity** | Audio reactivity gain (`0.5–3.0×`) |
+| **Screen / Music Mode** | Choose `Dominant`, `Vibrant`, `Average`, or `Edge Weighted` for screen; `Spectrum`, `Beat Pulse`, or `Frequency Hue` for music |
+| **Behavior Toggles** | `Dynamic Brightness`, `Off on Black/Silence`, `Off on Stop/Exit`, `Native White (Low Sat)`, `Ignore Taskbar`, `Auto-Start Sync`, `Start Minimized` |
 
 ---
 
-## 🎨 Color Extraction Modes
+## 📦 Building an Executable
 
-### Dominant (Histogram)
-
-Quantises pixels into an 8×8×8 color bin grid and returns the center of the most-populated non-dark bin. Significantly faster than KMeans with comparable color accuracy — best for movies and games with distinct color regions.
-
-### Average
-
-Simple mean of all pixels in the captured frame. Lowest CPU usage — ideal if performance is a priority.
-
-### Edge Weighted
-
-Weights pixels near the edges and borders of the screen more heavily. Great for content where the action sits at the frame edges (widescreen cinema, racing games).
+Want a standalone Windows `AmbienZ.exe` that runs without Python installed? See **[README_build.md](README_build.md)** for one-click and manual PyInstaller build instructions.
 
 ---
 
 ## ⚙️ Configuration
 
-Settings are auto-saved to `ambienz_config.json` next to `ambienz.py` whenever the app closes, and loaded automatically on next launch.
+Settings are automatically saved to `ambienz_config.json` alongside `AmbienZ.py` (or next to `AmbienZ.exe`) when closing the app, and loaded on startup.
 
-| Key           | Description                                                             |
-| ------------- | ----------------------------------------------------------------------- |
-| `bulb_ips`    | List of WiZ bulb IP addresses                                           |
-| `fps`         | Target capture framerate (10–60)                                        |
-| `monitor_idx` | Index of the monitor to capture (1 = primary)                           |
-| `brightness`  | Max brightness value sent to bulb (10–100)                              |
-| `saturation`  | Saturation multiplier (stored as slider integer, divided by 10 on use)  |
-| `smoothness`  | Smoothing factor (stored as 0–99, divided by 100 on use)                |
-| `gamma`       | Gamma exponent (stored as slider integer, divided by 10 on use)         |
-| `mode`        | Extraction algorithm: `Dominant`, `Average`, or `Edge Weighted`         |
+| Key | Description |
+| :--- | :--- |
+| `bulbs` | List of bulb objects (`ip`, `zone`, optional `label`, and `scale`) |
+| `sync_source` | Active sync source (`Screen`, `Music (System Audio)`, `Music (Microphone)`, `Hybrid (Screen + Music)`) |
+| `mode` | Screen extraction mode (`Dominant`, `Vibrant`, `Average`, `Edge Weighted`) |
+| `music_mode` | Music reactive mode (`Spectrum`, `Beat Pulse`, `Frequency Hue`) |
+| `music_sensitivity` | Audio sensitivity slider value (`5–30`, divided by `10`) |
+| `fps` | Target capture/sync rate (`10–60`) |
+| `brightness` / `min_brightness` | Max and min bulb brightness (`10–100`) |
+| `saturation` | Saturation slider value (`10–30`, divided by `10`) |
+| `smoothness` | Smoothing slider value (`0–99`, divided by `100`) |
+| `gamma` | Gamma slider value (`8–22`, divided by `10`) |
+| `dark_threshold` | Dark pixel threshold (`0–60`) |
+| `monitor_idx` | Display index to capture (`1` = primary) |
+| `preset` | Active preset name |
+| `dynamic_brightness`, `blackout_off`, `off_on_stop`, `native_white`, `ignore_taskbar` | Behavior toggle flags |
 
 ---
 
 ## 🧠 How It Works
 
-AmbienZ runs a high-frequency capture loop in a background QThread:
-
+```text
+Screen Frame (mss) / System Audio (soundcard)
+      │
+      ▼
+Zone Slicing & Downscale  (per-bulb zones or custom region)
+      │
+      ▼
+Color / Audio Analysis    (Histogram Dominant/Vibrant, Average, Edge Weighted, or FFT Beat/Spectrum)
+      │
+      ▼
+Linear RGB Pipeline       (sRGB → linear, gamma correction, saturation boost)
+      │
+      ▼
+Exponential Smoothing     (blends current frame with previous + frame-skip threshold)
+      │
+      ▼
+UDP → WiZ Bulb(s)         (setPilot JSON over port 38899 on local LAN)
 ```
-Screen Frame (mss)
-      │
-      ▼
-Resize to 160×90          (fast, low-memory processing)
-      │
-      ▼
-Crop black bars           (threshold-based edge detection)
-      │
-      ▼
-Color extraction          (Histogram Dominant / Average / Edge Weighted)
-      │
-      ▼
-Linear RGB conversion     (sRGB → linear, γ=2.2)
-      │
-      ▼
-Gamma correction          (user-adjustable exponent, 0.8–2.2)
-      │
-      ▼
-Saturation boost          (scaled in linear RGB space)
-      │
-      ▼
-Exponential smoothing     (blends current frame with previous)
-      │
-      ▼
-Frame-skip check          (skip if Δcolor < threshold)
-      │
-      ▼
-UDP → WiZ Bulb(s)         (setPilot JSON over port 38899, all IPs)
-```
-
-The WiZ protocol is a simple JSON-over-UDP API on port `38899`. No cloud required.
 
 ---
 
 ## 🔔 System Tray
 
-Minimizing the window hides AmbienZ to the system tray — sync continues running in the background. A notification confirms it's still active.
+Minimizing or closing to tray keeps AmbienZ running silently in the background.
 
 - **Double-click** the tray icon to restore the window
-- **Right-click** for a menu with _Show Settings_ and _Quit AmbienZ_
+- **Right-click** for quick actions (*Show Settings*, *Quit AmbienZ*)
 
 ---
 
 ## 🛠️ Troubleshooting
 
-| Problem                 | Solution                                                                       |
-| ----------------------- | ------------------------------------------------------------------------------ |
-| Bulb not responding     | Confirm the bulb and PC are on the same Wi-Fi network and the IP is correct    |
-| Wrong IP entered        | Find the correct IP using the WiZ app or your router's device list (see below) |
-| High CPU usage          | Switch to **Average** mode, or lower the **FPS** slider                        |
-| Colors feel washed out  | Increase **Saturation Boost** (try 2.0–2.5)                                    |
-| Too much flickering     | Increase **Smoothing** toward 0.9                                              |
-| Slow / laggy response   | Lower **Smoothing** to 0.2–0.4, or raise **FPS**                               |
-| Colors too dark/bright  | Adjust the **Gamma** slider — lower values brighten, higher values darken      |
-| Monitor not listed      | Reconnect the display and restart the app                                      |
-| Settings not saved      | Ensure the app is closed normally (not force-quit)                             |
-
----
-
-## 📡 Finding Your Bulb's IP
-
-### Option 1 — WiZ mobile app _(easiest)_
-
-`App → Device → Settings → Device Info → IP Address`
-
-### Option 2 — Router admin panel
-
-Log into your router (usually `192.168.0.1` or `192.168.1.1`) and look for a device named **WiZ** or **ESP** in the connected devices list.
-
-### Option 3 — ARP table (Windows)
-
-If the bulb is already on your network, open Command Prompt and run:
-
-```
-arp -a
-```
-
-Look for an entry with a MAC address starting with `d8:a0:1d` or `a8:bb:50` — these are common WiZ/Espressif prefixes.
-
-### Option 4 — Network scanner
-
-Use [Advanced IP Scanner](https://www.advanced-ip-scanner.com/) (Windows) or run:
-
-```bash
-nmap -sn 192.168.0.0/24
-```
-
-Replace `192.168.0.0/24` with your actual subnet if different (e.g. `192.168.1.0/24`).
-
-Once you have the IP, enter it into the **Bulbs** field and click **+ Add**.
-
----
-
-## 🖥️ Finding Your PC's IP Address
-
-Your PC and the WiZ bulb must be on the **same local network** (same router/Wi-Fi). Use your PC's IP to confirm this — both should share the same first three octets (e.g. `192.168.0.x`).
-
-### Windows
-
-```
-ipconfig
-```
-
-Look for **IPv4 Address** under your active network adapter (Wi-Fi or Ethernet).
-
-### macOS
-
-```bash
-ipconfig getifaddr en0
-```
-
-Use `en1` instead if you're on Ethernet.
-
-### Linux
-
-```bash
-ip a
-```
-
-Look for `inet` under your active interface (e.g. `wlan0` or `eth0`).
-
-> **Example:** If your PC's IP is `192.168.0.50` and your bulb's IP is `192.168.0.100`, you're on the same subnet — everything should work. If they don't share the first three octets, check that both devices are connected to the same router.
+| Problem | Solution |
+| :--- | :--- |
+| Bulb not responding | Confirm the bulb and PC are on the same Wi-Fi/LAN subnet and UDP port `38899` isn't blocked |
+| Don't know bulb IP | Click **Scan** in the app, check the WiZ mobile app (*Device → Settings → Device Info*), or run `arp -a` |
+| Music sync unavailable | Install `soundcard` (`pip install soundcard`) and verify a playback/loopback device is selected |
+| High CPU usage | Switch to **Average** mode or lower the **FPS** slider |
+| Colors look washed out | Increase **Saturation** (try `1.8×–2.5×`) or disable **Native White (Low Sat)** |
+| Too much flickering | Increase **Smoothing** toward `0.75–0.90` |
+| Laggy response | Lower **Smoothing** to `0.15–0.35` or increase **FPS** |
 
 ---
 
@@ -270,16 +191,6 @@ Contributions are welcome!
 4. Commit: `git commit -m "Add your feature"`
 5. Push: `git push origin feature/your-feature-name`
 6. Open a Pull Request
-
-### Ideas for contributions
-
-- [ ] Kalman filter for temporal stabilization
-- [ ] Scene presets (Movie / Gaming / Music / Ambient)
-- [ ] Color temperature (Kelvin) white-point adjustment
-- [ ] Custom screen region selector (drag-to-select)
-- [ ] Audio reactive mode (mic input → color)
-- [ ] Explicit bulb off-command when screen goes dark
-- [ ] WLED / Govee / Tapo protocol support
 
 ---
 
@@ -295,9 +206,4 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 - [mss](https://github.com/BoboTiG/python-mss) — Fast cross-platform screen capture
 - [OpenCV](https://opencv.org/) — Image processing
 - [PySide6 / Qt](https://doc.qt.io/qtforpython/) — GUI framework
-
----
-
-Made with ❤️ for smart home enthusiasts
-
-⭐ **Star this repo if you find it useful!**
+- [soundcard](https://github.com/bastibe/SoundCard) — Cross-platform audio loopback and capture
