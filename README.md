@@ -118,7 +118,7 @@ Settings are automatically saved to `ambienz_config.json` alongside `AmbienZ.py`
 
 | Key | Description |
 | :--- | :--- |
-| `bulbs` | List of bulb objects (`ip`, `zone`, optional `label`, and `scale`) |
+| `bulbs` | List of bulb objects (`ip`, `zone`, optional `name`, and `scale`) |
 | `sync_source` | Active sync source (`Screen`, `Music (System Audio)`, `Music (Microphone)`, `Hybrid (Screen + Music)`) |
 | `mode` | Screen extraction mode (`Dominant`, `Vibrant`, `Average`, `Edge Weighted`) |
 | `music_mode` | Music reactive mode (`Spectrum`, `Beat Pulse`, `Frequency Hue`) |
@@ -129,9 +129,13 @@ Settings are automatically saved to `ambienz_config.json` alongside `AmbienZ.py`
 | `smoothness` | Smoothing slider value (`0–99`, divided by `100`) |
 | `gamma` | Gamma slider value (`8–22`, divided by `10`) |
 | `dark_threshold` | Dark pixel threshold (`0–60`) |
+| `zone_border_pct` | Edge-zone border width percentage (`15–50`) |
 | `monitor_idx` | Display index to capture (`1` = primary) |
+| `custom_region` | Saved custom screen capture region (`{left, top, width, height}` or `null`) |
+| `audio_device_id` | Selected audio input/loopback device ID (`null` = default) |
 | `preset` | Active preset name |
-| `dynamic_brightness`, `blackout_off`, `off_on_stop`, `native_white`, `ignore_taskbar` | Behavior toggle flags |
+| `user_presets` | Dictionary of user-saved custom presets |
+| `dynamic_brightness`, `blackout_off`, `off_on_stop`, `native_white`, `ignore_taskbar`, `auto_start`, `start_minimized` | Behavior and startup toggle flags |
 
 ---
 
