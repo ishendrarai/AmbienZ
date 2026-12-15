@@ -1,32 +1,30 @@
 {
-  "bulb_ips": [
-    "192.168.0.100"
-  ],
-  "fps": 60,
-  "brightness": 88,
-  "saturation": 14,
-  "smoothness": 57,
-  "gamma": 8,
-  "kelvin": 6500,
-  "mode": "Dominant",
-  "monitor_idx": 1,
-  "schedules": [
+  "bulbs": [
     {
-      "time": "11:18",
-      "action": "Start Sync",
-      "enabled": true
+      "ip": "192.168.0.100",
+      "zone": "Full"
     },
     {
-      "time": "11:18",
-      "action": "Start Sync",
-      "enabled": true
-    },
-    {
-      "time": "11:18",
-      "action": "Start Sync",
-      "enabled": true
+      "ip": "192.168.0.101",
+      "zone": "Full"
     }
   ],
-  "static_color": "#ffffff",
-  "effect": "None"
+  "fps": 45,
+  "brightness": 100,
+  "min_brightness": 15,
+  "dynamic_brightness": false,
+  "blackout_off": true,
+  "off_on_stop": false,
+  "native_white": false,
+  "ignore_taskbar": false,
+  "saturation": 20,
+  "smoothness": 17,
+  "gamma": 10,
+  "dark_threshold": 15,
+  "sync_source": "Music (System Audio)",
+  "music_mode": "Beat Pulse",
+  "music_sensitivity": 16,
+  "mode": "Dominant",
+  "preset": "Custom",
+  "monitor_idx": 1
 }

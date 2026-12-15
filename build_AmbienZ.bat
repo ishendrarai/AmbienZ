@@ -11,11 +11,17 @@ IF ERRORLEVEL 1 (
     pause & exit /b 1
 )
 
-echo [2/4] Installing dependencies...
-pip install pyinstaller PySide6 opencv-python-headless numpy mss
+echo [2/4] Checking dependencies...
+python -c "import PyInstaller, PySide6, cv2, numpy, mss, soundcard" >nul 2>&1
+IF ERRORLEVEL 1 (
+    echo Installing missing dependencies...
+    pip install pyinstaller PySide6 opencv-python-headless numpy mss soundcard
+) ELSE (
+    echo All dependencies already installed.
+)
 
 echo [3/4] Building EXE (this may take 1-3 minutes)...
-pyinstaller AmbienZ.spec --clean --noconfirm
+python -m PyInstaller AmbienZ.spec --clean --noconfirm
 
 echo [4/4] Done!
 IF EXIST "dist\AmbienZ.exe" (
@@ -26,4 +32,4 @@ IF EXIST "dist\AmbienZ.exe" (
     echo  Something went wrong. Check the output above for errors.
 )
 
-pause
+if "%NO_PAUSE%"=="" pause

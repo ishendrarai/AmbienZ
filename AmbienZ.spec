@@ -5,11 +5,8 @@ a = Analysis(
     ['AmbienZ.py'],
     pathex=[],
     binaries=[],
-    datas=[
-        ('color_temperature.py', '.'),
-        ('Movie.ico', '.'),
-    ],
-    hiddenimports=['color_temperature'],
+    datas=[('Movie.ico', '.')],
+    hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

@@ -10,19 +10,14 @@
 [![PySide6](https://img.shields.io/badge/GUI-PySide6-41cd52?style=flat-square&logo=qt&logoColor=white)](https://doc.qt.io/qtforpython/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)]()
-[![CI](https://img.shields.io/github/actions/workflow/status/ishendrarai/AmbienZ/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ishendrarai/AmbienZ/actions)\
 
-[Features](#-features) · [Requirements](#-requirements) · [Installation](#-installation) · [Usage](#-usage) · [Configuration](#-configuration) · [Troubleshooting](#-troubleshooting) · [Changelog](CHANGELOG.md)
+[Features](#-features) · [Requirements](#-requirements) · [Installation](#-installation) · [Usage](#-usage) · [Configuration](#-configuration) · [Troubleshooting](#-troubleshooting)
 
 
 
 ---
 
-<div align="center">
-  <img src="images/AmbienZ_UI.png" width="600" alt="AmbienZ UI">
-  <br/>
-  <em>(Optional: Replace with an animated GIF `images/AmbienZ_demo.gif` to showcase the dynamic light syncing in action)</em>
-</div>
+<img src="images/AmbienZ_UI.png" width="600" height="1000" alt="AmbienZ UI">
 
 </div>
 
@@ -30,29 +25,23 @@
 
 ## ✨ Features
 
-| Feature                          | Description                                                                        |
-| -------------------------------- | ---------------------------------------------------------------------------------- |
-| 🎨 **3 Color Algorithms**        | Histogram Dominant, Average, and Edge-Weighted color extraction                    |
-| 🌊 **Adaptive Smoothing**        | Configurable exponential smoothing to prevent jarring flicker                      |
-| 💡 **Multi-Bulb Sync**           | Add multiple WiZ bulb IPs — all receive the same color simultaneously              |
-| 🔍 **Auto-Discovery**            | Click Scan to automatically find and add WiZ bulbs on your local network           |
-| 🌟 **Dynamic Effects**           | Apply Candle Flicker, Pulse, or Breathe effects mathematically over live colors    |
-| ⏰ **Scheduling**                | Set a time to automatically start or stop the screen sync                          |
-| 🎮 **Adjustable FPS**            | Slider to control capture rate from 10 to 60 FPS                                  |
-| 🎛️ **Gamma Correction**          | Per-session gamma slider (0.8–2.2) for accurate perceptual brightness              |
-| 🌡️ **Color Temperature**         | Kelvin slider (1 000–20 000 K) adjusts the white-point in linear RGB space         |
-| ⚡ **Frame-Skip Optimisation**   | Skips UDP sends when color change is below threshold — reduces flicker             |
-| 🖥️ **Dark Modern UI**            | PySide6 GUI with live color preview, status dot, and real-time RGB readout         |
-| 🖥️ **Multi-Monitor**             | Select which display to capture from a dropdown                                    |
-| 💡 **Brightness Control**        | Adjustable max brightness sent directly to the bulb                                |
-| 🔔 **System Tray**               | Minimize to tray and run silently in the background                                |
-| 💾 **Config Persistence**        | All settings auto-saved/loaded from `ambienz_config.json`                          |
+| Feature                      | Description                                                               |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| 🎨 **3 Color Algorithms**    | Histogram Dominant, Average, and Edge-Weighted color extraction           |
+| 🌊 **Adaptive Smoothing**    | Configurable exponential smoothing to prevent jarring flicker             |
+| 💡 **Multi-Bulb Sync**       | Add multiple WiZ bulb IPs — all receive the same color simultaneously     |
+| 🎮 **Adjustable FPS**        | Slider to control capture rate from 10 to 60 FPS                         |
+| 🎛️ **Gamma Correction**      | Per-session gamma slider (0.8–2.2) for accurate perceptual brightness     |
+| ⚡ **Frame-Skip Optimisation**| Skips UDP sends when color change is below threshold — reduces flicker    |
+| 🖥️ **Dark Modern UI**        | PySide6 GUI with live color preview, status dot, and real-time RGB readout|
+| 🖥️ **Multi-Monitor**         | Select which display to capture from a dropdown                           |
+| 💡 **Brightness Control**    | Adjustable max brightness sent directly to the bulb                       |
+| 🔔 **System Tray**           | Minimize to tray and run silently in the background                       |
+| 💾 **Config Persistence**    | All settings auto-saved/loaded from `ambienz_config.json`                 |
 
 ---
 
 ## 📋 Requirements
-
-> ⚠️ **Platform support:** Fully supported on **Windows 10/11**. macOS and Linux are experimental — some features (e.g. system tray, screen capture backend) may behave differently.
 
 - **Python** 3.10 or higher
 - **WiZ smart bulb(s)** connected to your local Wi-Fi network
@@ -69,24 +58,16 @@ git clone https://github.com/ishendrarai/AmbienZ.git
 cd AmbienZ
 ```
 
-### 2. Create a virtual environment and install dependencies
+### 2. Install dependencies
 
 ```bash
-python -m venv .venv
-# Windows (PowerShell/CMD):
-.\.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt
+pip install PySide6 mss opencv-python numpy
 ```
-
-> A `requirements.txt` is included with pinned versions of all dependencies (`PySide6`, `mss`, `opencv-python`, `numpy`) to ensure reproducible installs.
 
 ### 3. Run
 
 ```bash
-python AmbienZ.py
+python ambienz.py
 ```
 
 ---
@@ -95,27 +76,24 @@ python AmbienZ.py
 
 ### First-time setup
 
-1. **Add your bulb(s)** — Type the IP address of each WiZ bulb into the **Bulbs** field and click **+ Add** (e.g. `192.168.0.100`), or simply click **🔍 Scan (Auto)** to detect them automatically.
+1. **Add your bulb(s)** — Type the IP address of each WiZ bulb into the **Bulbs** field and click **+ Add** (e.g. `192.168.0.100`). Repeat for every bulb you want to sync.
 2. **Select your monitor** — Pick the display you want to capture from the dropdown.
-3. **Tune your settings** — Adjust FPS, brightness, saturation, gamma, color temperature, dynamic effects, smoothing, and extraction mode.
+3. **Tune your settings** — Adjust FPS, brightness, saturation, gamma, smoothing, and extraction mode.
 4. **Click START SYNC** — All bulbs will immediately begin mirroring your screen.
 
 ### Controls overview
 
-| Control               | What it does                                                                           |
-| --------------------- | -------------------------------------------------------------------------------------- |
-| **Bulbs list**        | Add/remove IPs manually, or use **Scan (Auto)** to detect WiZ bulbs automatically.     |
-| **Select Monitor**    | Choose which display to capture (all connected monitors listed)                        |
-| **Dynamic Effect**    | Applies mathematical effects over the screen colors: Candle Flicker, Pulse, or Breathe.|
-| **FPS**               | Sets how many frames per second the sync loop targets (10–60)                          |
-| **Max Brightness**    | Sets the `dimming` value sent to the bulb (10–100%)                                    |
-| **Saturation Boost**  | Multiplies color saturation for more vivid output (1.0–3.0×)                           |
-| **Gamma**             | Gamma correction exponent applied in linear RGB space (0.8–2.2)                        |
-| **Color Temp**        | White-point adjustment in Kelvin (1 000 K = warm amber · 6 500 K = neutral · 20 000 K = cool blue) |
-| **Smoothing**         | Controls temporal smoothing between frames (0 = instant, 0.99 = very slow)             |
-| **Extraction Mode**   | Algorithm used to pick the screen color                                                |
-| **Schedule**          | Enable an automatic trigger to Start Sync or Stop Sync at a specific time.             |
-| **START / STOP SYNC** | Toggle the live sync loop on or off                                                    |
+| Control               | What it does                                                                |
+| --------------------- | --------------------------------------------------------------------------- |
+| **Bulbs list**        | Add or remove WiZ bulb IPs. All listed bulbs receive every color update.    |
+| **Select Monitor**    | Choose which display to capture (all connected monitors listed)             |
+| **FPS**               | Sets how many frames per second the sync loop targets (10–60)               |
+| **Max Brightness**    | Sets the `dimming` value sent to the bulb (10–100%)                         |
+| **Saturation Boost**  | Multiplies color saturation for more vivid output (1.0–3.0×)                |
+| **Gamma**             | Gamma correction exponent applied in linear RGB space (0.8–2.2)             |
+| **Smoothing**         | Controls temporal smoothing between frames (0 = instant, 0.99 = very slow)  |
+| **Extraction Mode**   | Algorithm used to pick the screen color                                     |
+| **START / STOP SYNC** | Toggle the live sync loop on or off                                         |
 
 ---
 
@@ -137,49 +115,24 @@ Weights pixels near the edges and borders of the screen more heavily. Great for 
 
 ## ⚙️ Configuration
 
-Settings are auto-saved to `ambienz_config.json` next to `AmbienZ.py` whenever the app closes, and loaded automatically on next launch.
+Settings are auto-saved to `ambienz_config.json` next to `ambienz.py` whenever the app closes, and loaded automatically on next launch.
 
-| Key           | Description                                                                            |
-| ------------- | -------------------------------------------------------------------------------------- |
-| `bulb_ips`    | List of WiZ bulb IP addresses                                                          |
-| `fps`         | Target capture framerate (10–60)                                                       |
-| `monitor_idx` | Index of the monitor to capture (1 = primary)                                          |
-| `brightness`  | Max brightness value sent to bulb (10–100)                                             |
-| `saturation`  | Saturation multiplier (stored as slider integer, divided by 10 on use)                 |
-| `smoothness`  | Smoothing factor (stored as 0–99, divided by 100 on use)                               |
-| `gamma`       | Gamma exponent (stored as slider integer, divided by 10 on use)                        |
-| `kelvin`      | Color temperature in Kelvin (1 000–20 000). Stored and used as-is. Default: 6 500 K    |
-| `mode`        | Extraction algorithm: `Dominant`, `Average`, or `Edge Weighted`                        |
-| `effect`      | Active dynamic effect (e.g. `None`, `Candle Flicker`, `Pulse`, `Breathe`)              |
-| `schedule_*`  | Configuration for Time-Based Scheduling                                                |
-
-### Example `ambienz_config.json`
-
-```json
-{
-  "bulb_ips": [
-    "192.168.0.100"
-  ],
-  "fps": 40,
-  "brightness": 100,
-  "saturation": 14,
-  "smoothness": 60,
-  "gamma": 10,
-  "kelvin": 6500,
-  "mode": "Dominant",
-  "monitor_idx": 1,
-  "schedule_time": "19:00",
-  "schedule_action": "Start Sync",
-  "schedule_enabled": true,
-  "effect": "None"
-}
-```
+| Key           | Description                                                             |
+| ------------- | ----------------------------------------------------------------------- |
+| `bulb_ips`    | List of WiZ bulb IP addresses                                           |
+| `fps`         | Target capture framerate (10–60)                                        |
+| `monitor_idx` | Index of the monitor to capture (1 = primary)                           |
+| `brightness`  | Max brightness value sent to bulb (10–100)                              |
+| `saturation`  | Saturation multiplier (stored as slider integer, divided by 10 on use)  |
+| `smoothness`  | Smoothing factor (stored as 0–99, divided by 100 on use)                |
+| `gamma`       | Gamma exponent (stored as slider integer, divided by 10 on use)         |
+| `mode`        | Extraction algorithm: `Dominant`, `Average`, or `Edge Weighted`         |
 
 ---
 
 ## 🧠 How It Works
 
-AmbienZ's logic is cleanly separated into specialized modules (`engine.py`, `effects.py`, `config.py`, `gui.py`). The core sync engine runs a high-frequency capture loop in a background `QThread`:
+AmbienZ runs a high-frequency capture loop in a background QThread:
 
 ```
 Screen Frame (mss)
@@ -188,13 +141,13 @@ Screen Frame (mss)
 Resize to 160×90          (fast, low-memory processing)
       │
       ▼
-Crop black bars           (threshold-based edge detection, cached for performance)
-      │
-      ▼
-Linear RGB conversion     (via global precomputed LINEAR_LUT for speed & physical accuracy)
+Crop black bars           (threshold-based edge detection)
       │
       ▼
 Color extraction          (Histogram Dominant / Average / Edge Weighted)
+      │
+      ▼
+Linear RGB conversion     (sRGB → linear, γ=2.2)
       │
       ▼
 Gamma correction          (user-adjustable exponent, 0.8–2.2)
@@ -203,30 +156,16 @@ Gamma correction          (user-adjustable exponent, 0.8–2.2)
 Saturation boost          (scaled in linear RGB space)
       │
       ▼
-Color temperature         (Kelvin white-point via Tanner Helland piecewise fit)
-      │
-      ▼
 Exponential smoothing     (blends current frame with previous)
       │
       ▼
-Dynamic Effects           (Flicker/Pulse/Breathe applied via mathematical modulation)
-      │
-      ▼
-Frame-skip check          (skip if Δcolor or Δbrightness < threshold)
+Frame-skip check          (skip if Δcolor < threshold)
       │
       ▼
 UDP → WiZ Bulb(s)         (setPilot JSON over port 38899, all IPs)
 ```
 
-The WiZ protocol is a simple JSON-over-UDP API on port `38899`. No cloud required. Auto-Discovery broadcasts a `getSystemConfig` request over UDP to find bulbs without needing manual IP entry.
-
-### Modules Breakdown
-
-- **`AmbienZ.py` / `style.qss`** — PySide6 GUI with dark styling and tray integration.
-- **`engine.py`** — The threaded `SyncWorker` managing the real-time pipeline, network loop, and LUT conversions.
-- **`config.py`** — Safe configuration parsing using `dataclasses`.
-- **`effects.py`** — Dynamic math modifiers driven by `time.perf_counter()`.
-- **`color_temperature.py`** — White-point algorithms mapped to D65.
+The WiZ protocol is a simple JSON-over-UDP API on port `38899`. No cloud required.
 
 ---
 
@@ -241,19 +180,17 @@ Minimizing the window hides AmbienZ to the system tray — sync continues runnin
 
 ## 🛠️ Troubleshooting
 
-| Problem                     | Solution                                                                       |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| Bulb not responding         | Confirm the bulb and PC are on the same Wi-Fi network and the IP is correct    |
-| Wrong IP entered            | Find the correct IP using the WiZ app or your router's device list (see below) |
-| High CPU usage              | Switch to **Average** mode, or lower the **FPS** slider                        |
-| Colors feel washed out      | Increase **Saturation Boost** (try 2.0–2.5×)                                   |
-| Too much flickering         | Increase **Smoothing** toward 0.9                                              |
-| Slow / laggy response       | Lower **Smoothing** to 0.2–0.4, or raise **FPS**                               |
-| Colors too dark/bright      | Adjust the **Gamma** slider — lower values brighten, higher values darken      |
-| Bulb looks too warm/cool    | Use the **Color Temp** slider — 6 500 K is neutral daylight; decrease for warmer amber tones, increase for cooler blue tones |
-| Monitor not listed          | Reconnect the display and restart the app                                      |
-| Settings not saved          | Ensure the app is closed normally (not force-quit)                             |
-| `color_temperature` import error | Ensure `color_temperature.py` is in the same folder as `AmbienZ.py`      |
+| Problem                 | Solution                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| Bulb not responding     | Confirm the bulb and PC are on the same Wi-Fi network and the IP is correct    |
+| Wrong IP entered        | Find the correct IP using the WiZ app or your router's device list (see below) |
+| High CPU usage          | Switch to **Average** mode, or lower the **FPS** slider                        |
+| Colors feel washed out  | Increase **Saturation Boost** (try 2.0–2.5)                                    |
+| Too much flickering     | Increase **Smoothing** toward 0.9                                              |
+| Slow / laggy response   | Lower **Smoothing** to 0.2–0.4, or raise **FPS**                               |
+| Colors too dark/bright  | Adjust the **Gamma** slider — lower values brighten, higher values darken      |
+| Monitor not listed      | Reconnect the display and restart the app                                      |
+| Settings not saved      | Ensure the app is closed normally (not force-quit)                             |
 
 ---
 
@@ -327,41 +264,18 @@ Look for `inet` under your active interface (e.g. `wlan0` or `eth0`).
 
 Contributions are welcome!
 
-### Setting up for development
-
-```bash
-git clone https://github.com/ishendrarai/AmbienZ.git
-cd AmbienZ
-python -m venv .venv
-# Windows:
-.\.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-pip install -r requirements.txt
-python AmbienZ.py   # verify the app launches correctly before making changes
-```
-
-### Workflow
-
-1. **Open an issue first** — describe the bug or feature before writing code, so we can discuss approach
-2. Fork the repository
-3. Create a feature branch: `git checkout -b feature/your-feature-name`
-4. Make your changes and test them manually
-5. Format your code with [Black](https://black.readthedocs.io/): `black .`
-6. Commit: `git commit -m "Add your feature"`
-7. Push: `git push origin feature/your-feature-name`
-8. Open a Pull Request with a clear description of what changed and why
-
-### Code style
-
-- **Formatter:** [Black](https://black.readthedocs.io/) (default settings)
-- **Naming:** `snake_case` for variables and functions, `PascalCase` for Qt widget subclasses
-- Keep UI logic in the `MainWindow` class; keep color math in dedicated modules
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Make your changes and test them
+4. Commit: `git commit -m "Add your feature"`
+5. Push: `git push origin feature/your-feature-name`
+6. Open a Pull Request
 
 ### Ideas for contributions
 
 - [ ] Kalman filter for temporal stabilization
 - [ ] Scene presets (Movie / Gaming / Music / Ambient)
+- [ ] Color temperature (Kelvin) white-point adjustment
 - [ ] Custom screen region selector (drag-to-select)
 - [ ] Audio reactive mode (mic input → color)
 - [ ] Explicit bulb off-command when screen goes dark
@@ -381,7 +295,6 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 - [mss](https://github.com/BoboTiG/python-mss) — Fast cross-platform screen capture
 - [OpenCV](https://opencv.org/) — Image processing
 - [PySide6 / Qt](https://doc.qt.io/qtforpython/) — GUI framework
-- [Tanner Helland](https://tannerhelland.com/2012/09/18/convert-temperature-rgb-algorithm-code.html) — Kelvin → RGB piecewise approximation
 
 ---
 
