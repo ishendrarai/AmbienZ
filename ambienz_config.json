@@ -2,11 +2,15 @@
   "bulbs": [
     {
       "ip": "192.168.0.100",
-      "zone": "Full"
+      "zone": "Full",
+      "name": "",
+      "scale": 100
     },
     {
       "ip": "192.168.0.101",
-      "zone": "Full"
+      "zone": "Full",
+      "name": "",
+      "scale": 100
     }
   ],
   "fps": 45,
@@ -17,6 +21,12 @@
   "off_on_stop": false,
   "native_white": false,
   "ignore_taskbar": false,
+  "auto_start": false,
+  "start_minimized": false,
+  "zone_border_pct": 25,
+  "custom_region": null,
+  "audio_device_id": null,
+  "user_presets": {},
   "saturation": 20,
   "smoothness": 17,
   "gamma": 10,
